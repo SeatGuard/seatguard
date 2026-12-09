@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <UserSecretsId>seatguard-sampleapi-6f1c2b7e</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SeatGuard.AspNetCore\SeatGuard.AspNetCore.csproj" />
+  </ItemGroup>
+
+</Project>

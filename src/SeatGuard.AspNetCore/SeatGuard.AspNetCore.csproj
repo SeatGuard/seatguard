@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SeatGuard.AspNetCore</RootNamespace>
+    <Description>ASP.NET Core integration for SeatGuard: DI, caching, OBO token provider and RequireLicense() endpoint filter.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Identity.Web" Version="3.14.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SeatGuard.Core\SeatGuard.Core.csproj" />
+    <ProjectReference Include="..\SeatGuard.Graph\SeatGuard.Graph.csproj" />
+  </ItemGroup>
+
+</Project>

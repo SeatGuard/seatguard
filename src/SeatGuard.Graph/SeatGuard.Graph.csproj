@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SeatGuard.Graph</RootNamespace>
+    <Description>Microsoft Graph usageRights adapter for SeatGuard.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SeatGuard.Core\SeatGuard.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SeatGuard.Tests" />
+  </ItemGroup>
+
+</Project>

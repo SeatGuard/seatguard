@@ -1,0 +1,46 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.Core", "src\SeatGuard.Core\SeatGuard.Core.csproj", "{40A760A9-B868-4B28-B0C6-7E5756DA4E8B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.Graph", "src\SeatGuard.Graph\SeatGuard.Graph.csproj", "{39B03352-AA63-40C8-BF29-D58356D8C680}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.AspNetCore", "src\SeatGuard.AspNetCore\SeatGuard.AspNetCore.csproj", "{8F6E06D0-AE82-4B07-B03C-176274F07108}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.SampleApi", "samples\SeatGuard.SampleApi\SeatGuard.SampleApi.csproj", "{E4885368-2DB7-41EE-96E7-CD14FA43C36F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.Tests", "tests\SeatGuard.Tests\SeatGuard.Tests.csproj", "{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{40A760A9-B868-4B28-B0C6-7E5756DA4E8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40A760A9-B868-4B28-B0C6-7E5756DA4E8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40A760A9-B868-4B28-B0C6-7E5756DA4E8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40A760A9-B868-4B28-B0C6-7E5756DA4E8B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39B03352-AA63-40C8-BF29-D58356D8C680}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39B03352-AA63-40C8-BF29-D58356D8C680}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39B03352-AA63-40C8-BF29-D58356D8C680}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39B03352-AA63-40C8-BF29-D58356D8C680}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F6E06D0-AE82-4B07-B03C-176274F07108}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F6E06D0-AE82-4B07-B03C-176274F07108}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F6E06D0-AE82-4B07-B03C-176274F07108}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F6E06D0-AE82-4B07-B03C-176274F07108}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4885368-2DB7-41EE-96E7-CD14FA43C36F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4885368-2DB7-41EE-96E7-CD14FA43C36F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4885368-2DB7-41EE-96E7-CD14FA43C36F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4885368-2DB7-41EE-96E7-CD14FA43C36F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
