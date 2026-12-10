@@ -17,8 +17,9 @@
     <RepositoryUrl>https://github.com/SeatGuard/seatguard</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>copilot;microsoft-365;marketplace;licensing;entra;usagerights</PackageTags>
-    <!-- Dual-licensed: PolyForm Small Business 1.0.0 (free for small businesses) + commercial licence. See LICENSING.md. -->
-    <PackageLicenseExpression>PolyForm-Small-Business-1.0.0</PackageLicenseExpression>
+    <!-- Dual-licensed: PolyForm Small Business 1.0.0 (free for small businesses) + commercial licence. See LICENSING.md.
+         nuget.org only accepts OSI/FSF-approved licence *expressions*, so the licence ships as a file
+         (PackageLicenseFile, set in src/Directory.Build.props). -->
 
     <!-- Reproducible builds + SourceLink (built into the .NET 8 SDK for GitHub). -->
     <Deterministic>true</Deterministic>
