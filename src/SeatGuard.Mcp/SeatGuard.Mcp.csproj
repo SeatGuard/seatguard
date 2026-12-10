@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SeatGuard.Mcp</RootNamespace>
+    <Description>SeatGuard for MCP servers (official MCP C# SDK v2): hides tools a user's plan doesn't include and blocks them on call.</Description>
+    <PackageTags>$(PackageTags);mcp;model-context-protocol</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Minimum supported SDK version; newer 2.x versions in the host app win. -->
+    <PackageReference Include="ModelContextProtocol" Version="2.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SeatGuard.Core\SeatGuard.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SeatGuard.Tests" />
+  </ItemGroup>
+
+</Project>

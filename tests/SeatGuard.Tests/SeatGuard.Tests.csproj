@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\SeatGuard.Core\SeatGuard.Core.csproj" />
     <ProjectReference Include="..\..\src\SeatGuard.Graph\SeatGuard.Graph.csproj" />
+    <ProjectReference Include="..\..\src\SeatGuard.Mcp\SeatGuard.Mcp.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -66,6 +66,22 @@ public sealed class GraphUsageRightsSourceTests : IDisposable
     }
 
     [Fact]
+    public async Task Failures_carry_graph_request_ids_for_support()
+    {
+        _handler.Enqueue(HttpStatusCode.ServiceUnavailable, configure: r =>
+            r.Headers.Add("request-id", "graph-req-123"));
+
+        var ex = await Assert.ThrowsAsync<LicenseSourceUnavailableException>(() =>
+            CreateSource().GetUsageRightsAsync(Request(), ["basic-plan"], CancellationToken.None));
+
+        var sent = Assert.Single(_handler.Requests);
+        Assert.True(sent.Headers.TryGetValues("client-request-id", out var clientIds));
+        var clientRequestId = Assert.Single(clientIds);
+        Assert.Contains("request-id: graph-req-123", ex.Message, StringComparison.Ordinal);
+        Assert.Contains($"client-request-id: {clientRequestId}", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Server_error_is_reported_as_unavailable()
     {
         _handler.Enqueue(HttpStatusCode.ServiceUnavailable);

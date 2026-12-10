@@ -86,9 +86,14 @@ public sealed partial class GraphUsageRightsSource : IUsageRightsSource
 
     private async Task<UsageRightsPage?> GetPageAsync(string url, string token, CancellationToken cancellationToken)
     {
+        // client-request-id lets Microsoft support trace this exact call; we log it with Graph's request-id on failure.
+        var clientRequestId = Guid.NewGuid().ToString();
+
         using var message = new HttpRequestMessage(HttpMethod.Get, url);
         message.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         message.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        message.Headers.Add(GraphHeaders.ClientRequestId, clientRequestId);
+        message.Headers.Add(GraphHeaders.ReturnClientRequestId, "true");
 
         HttpResponseMessage response;
         try
@@ -99,11 +104,15 @@ public sealed partial class GraphUsageRightsSource : IUsageRightsSource
         }
         catch (HttpRequestException ex)
         {
-            throw new LicenseSourceUnavailableException("Microsoft Graph could not be reached.", ex);
+            LogGraphFailure(_logger, 0, null, clientRequestId);
+            throw new LicenseSourceUnavailableException(
+                $"Microsoft Graph could not be reached ({FormatIds(null, clientRequestId)}).", ex);
         }
         catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new LicenseSourceUnavailableException("Microsoft Graph timed out.", ex);
+            LogGraphFailure(_logger, 0, null, clientRequestId);
+            throw new LicenseSourceUnavailableException(
+                $"Microsoft Graph timed out ({FormatIds(null, clientRequestId)}).", ex);
         }
 
         using (response)
@@ -112,8 +121,10 @@ public sealed partial class GraphUsageRightsSource : IUsageRightsSource
 
             if (response.StatusCode == HttpStatusCode.TooManyRequests || status >= 500)
             {
+                var requestId = GetRequestId(response);
+                LogGraphFailure(_logger, status, requestId, clientRequestId);
                 throw new LicenseSourceUnavailableException(
-                    $"Microsoft Graph returned {status}.",
+                    $"Microsoft Graph returned {status} ({FormatIds(requestId, clientRequestId)}).",
                     retryAfter: GetRetryAfter(response));
             }
 
@@ -121,10 +132,13 @@ public sealed partial class GraphUsageRightsSource : IUsageRightsSource
             // A 404 means the endpoint isn't available on this ApiVersion. Swallowing it would deny every paying user.
             if (!response.IsSuccessStatusCode)
             {
-                // 400/401/403: setup problem (wrong API version, missing permission or consent). Fail loudly.
+                // 400/401/403/404: setup problem (wrong API version, missing permission or consent). Fail loudly.
+                var requestId = GetRequestId(response);
+                LogGraphFailure(_logger, status, requestId, clientRequestId);
                 var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
                 throw new LicenseSourceConfigurationException(
-                    $"Microsoft Graph returned {status} for usageRights. Check API permissions, admin consent and ApiVersion. Body: {Truncate(body, 500)}");
+                    $"Microsoft Graph returned {status} for usageRights ({FormatIds(requestId, clientRequestId)}). " +
+                    $"Check API permissions, admin consent and ApiVersion. Body: {Truncate(body, 500)}");
             }
 
             try
@@ -173,6 +187,24 @@ public sealed partial class GraphUsageRightsSource : IUsageRightsSource
     }
 
     private static string Truncate(string value, int max) => value.Length <= max ? value : value[..max];
+
+    private static string? GetRequestId(HttpResponseMessage response) =>
+        response.Headers.TryGetValues(GraphHeaders.RequestId, out var values) ? values.FirstOrDefault() : null;
+
+    internal static string FormatIds(string? requestId, string clientRequestId) =>
+        $"request-id: {requestId ?? "n/a"}, client-request-id: {clientRequestId}";
+
+    [LoggerMessage(EventId = 2002, Level = LogLevel.Warning,
+        Message = "SeatGuard: Graph usageRights call failed with status {Status}. request-id: {RequestId}, client-request-id: {ClientRequestId}.")]
+    private static partial void LogGraphFailure(ILogger logger, int status, string? requestId, string clientRequestId);
+
+    /// <summary>Microsoft Graph tracing header names.</summary>
+    internal static class GraphHeaders
+    {
+        public const string RequestId = "request-id";
+        public const string ClientRequestId = "client-request-id";
+        public const string ReturnClientRequestId = "return-client-request-id";
+    }
 
     [LoggerMessage(EventId = 2001, Level = LogLevel.Warning,
         Message = "SeatGuard: usageRights paging stopped after {MaxPages} pages.")]

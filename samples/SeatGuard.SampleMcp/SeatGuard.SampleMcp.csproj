@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!-- Same secrets as SeatGuard.SampleApi: same dev-tenant app registration. -->
+    <UserSecretsId>seatguard-sampleapi-6f1c2b7e</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SeatGuard.AspNetCore\SeatGuard.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\SeatGuard.Mcp\SeatGuard.Mcp.csproj" />
+  </ItemGroup>
+
+</Project>

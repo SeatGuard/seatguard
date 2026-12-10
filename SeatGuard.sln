@@ -13,6 +13,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.SampleApi", "samp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.Tests", "tests\SeatGuard.Tests\SeatGuard.Tests.csproj", "{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.Mcp", "src\SeatGuard.Mcp\SeatGuard.Mcp.csproj", "{332D3A6C-D554-4FF9-8A05-440D4FE68C95}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeatGuard.SampleMcp", "samples\SeatGuard.SampleMcp\SeatGuard.SampleMcp.csproj", "{9CE5B2FC-A225-42B2-8A5B-71F37A205892}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +43,14 @@ Global
 		{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5FEC346E-34F0-43BF-ACB4-8F5C15AD2757}.Release|Any CPU.Build.0 = Release|Any CPU
+		{332D3A6C-D554-4FF9-8A05-440D4FE68C95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{332D3A6C-D554-4FF9-8A05-440D4FE68C95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{332D3A6C-D554-4FF9-8A05-440D4FE68C95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{332D3A6C-D554-4FF9-8A05-440D4FE68C95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9CE5B2FC-A225-42B2-8A5B-71F37A205892}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CE5B2FC-A225-42B2-8A5B-71F37A205892}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CE5B2FC-A225-42B2-8A5B-71F37A205892}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CE5B2FC-A225-42B2-8A5B-71F37A205892}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

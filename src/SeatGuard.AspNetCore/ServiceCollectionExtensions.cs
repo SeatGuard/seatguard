@@ -44,6 +44,15 @@ public static class ServiceCollectionExtensions
         });
         services.TryAddTransient<IUsageRightsSource>(sp => sp.GetRequiredService<GraphUsageRightsSource>());
 
+        // Demo/test mode: replace Graph with configured fake rights ("SeatGuard:Simulation").
+        var simulation = configuration.GetSection("Simulation").Get<SimulationOptions>() ?? new SimulationOptions();
+        if (simulation.Enabled)
+        {
+            services.Replace(ServiceDescriptor.Singleton<IUsageRightsSource>(sp => new SimulatedUsageRightsSource(
+                simulation,
+                sp.GetRequiredService<ILogger<SimulatedUsageRightsSource>>())));
+        }
+
         services.TryAddScoped<ILicenseGuard>(sp => new LicenseGuard(
             sp.GetRequiredService<IUsageRightsSource>(),
             sp.GetRequiredService<ILicenseCache>(),

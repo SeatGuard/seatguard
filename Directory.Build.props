@@ -7,7 +7,24 @@
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Version>0.2.0</Version>
+
+    <!-- Package metadata (only projects under src/ are packable; see src/Directory.Build.props). -->
+    <IsPackable>false</IsPackable>
     <Authors>Pankil Bhatt</Authors>
-    <Version>0.1.0</Version>
+    <Copyright>Copyright (c) Pankil Bhatt</Copyright>
+    <PackageProjectUrl>https://github.com/SeatGuard/seatguard</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SeatGuard/seatguard</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>copilot;microsoft-365;marketplace;licensing;entra;usagerights</PackageTags>
+    <!-- TODO before first public release: licence decision (PolyForm Small Business + commercial). -->
+
+    <!-- Reproducible builds + SourceLink (built into the .NET 8 SDK for GitHub). -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 </Project>
