@@ -122,6 +122,7 @@ app-only calls, and sovereign clouds. Pluggable licence sources for these are pl
 
 Source-available and dual-licensed: **free for small businesses** under the PolyForm Small Business License 1.0.0,
 and a **commercial licence** for larger organisations. See [LICENSING.md](LICENSING.md).
+Commercial licences: [Team $490/yr](https://buy.polar.sh/polar_cl_L9FSC9g67mRISPcHZpuptN8zlbeTby11boUTG2NEgcz) · [Business $1,490/yr](https://buy.polar.sh/polar_cl_7RrDodcBgZ31B7wwctXxlZ8zqFxzKc6pABFl93Jfqbg) · [Partner $2,990/yr](https://buy.polar.sh/polar_cl_V4tILE0t3oAgCCiFvsiRDdxqWPkQDcOPZDWLC4JdsAO).
 SeatGuard never blocks your production traffic over its own licence.
 
 Security issues: see [SECURITY.md](SECURITY.md). Changes: see [CHANGELOG.md](CHANGELOG.md).
