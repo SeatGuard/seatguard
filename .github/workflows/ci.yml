@@ -34,14 +34,14 @@ jobs:
         run: dotnet pack SeatGuard.sln -c Release --no-build -o artifacts
 
       - name: Upload packages
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: nuget-packages
           path: artifacts/*
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: test-results
           path: TestResults/*

@@ -117,3 +117,11 @@ app-only calls, and sovereign clouds. Pluggable licence sources for these are pl
   Microsoft does not support beta in production: re-test v1.0 regularly and switch when it works.
 - A 404 from Graph is treated as a **configuration error (HTTP 500)**, never as "no licence".
 - Not yet tested against a live Partner Center offer with a real purchase.
+
+## Licence
+
+Source-available and dual-licensed: **free for small businesses** under the PolyForm Small Business License 1.0.0,
+and a **commercial licence** for larger organisations. See [LICENSING.md](LICENSING.md).
+SeatGuard never blocks your production traffic over its own licence.
+
+Security issues: see [SECURITY.md](SECURITY.md). Changes: see [CHANGELOG.md](CHANGELOG.md).
