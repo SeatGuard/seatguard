@@ -1,9 +1,20 @@
-# SeatGuard (working name)
+# SeatGuard
 
 A licence "guard" for vendors who sell Microsoft 365 / Copilot agents and MCP servers through Microsoft Marketplace.
 
 Microsoft Marketplace **records** who bought how many licences, but it doesn't **block** unlicensed users.
 Your backend has to check. SeatGuard does that check in one line.
+
+[![NuGet](https://img.shields.io/nuget/v/SeatGuard.Mcp?label=SeatGuard.Mcp)](https://www.nuget.org/packages/SeatGuard.Mcp)
+
+**Pricing:** free for small businesses · [commercial licences from $490/yr](#licence) · **Looking for 3 design partners:** [pankilb@outlook.com](mailto:pankilb@outlook.com?subject=SeatGuard%20design%20partner)
+
+## Install
+
+```powershell
+dotnet add package SeatGuard.Mcp          # MCP servers (official MCP C# SDK 2.2+)
+dotnet add package SeatGuard.AspNetCore   # REST APIs / minimal APIs
+```
 
 ```csharp
 builder.Services.AddSeatGuard(builder.Configuration.GetSection("SeatGuard"));
@@ -116,7 +127,7 @@ app-only calls, and sovereign clouds. Pluggable licence sources for these are pl
 - usageRights returned **404 on Graph v1.0** in live testing (Dec 2026), so the default is `beta`.
   Microsoft does not support beta in production: re-test v1.0 regularly and switch when it works.
 - A 404 from Graph is treated as a **configuration error (HTTP 500)**, never as "no licence".
-- Not yet tested against a live Partner Center offer with a real purchase.
+- Verified end to end against Microsoft Graph usageRights in a dev tenant. First live Partner Center purchase is being validated with design partners; [get in touch](mailto:pankilb@outlook.com?subject=SeatGuard%20design%20partner) if you want to be one.
 
 ## Licence
 
